@@ -208,9 +208,21 @@ function App() {
         </div>
       )}
 
-      <header>
-        <h1>Job Tracker</h1>
-        <p>Acompanhe suas candidaturas de forma simples e organizada</p>
+    <header>
+        <div className="header-conteudo">
+          <div className="header-marca">
+            <span className="header-icone">💼</span>
+            <div>
+              <h1>Job Tracker</h1>
+              <p>Acompanhe suas candidaturas de forma simples e organizada</p>
+            </div>
+          </div>
+
+          <div className="header-badge">
+            <span>🌍 ODS 4, 5, 8 &amp; 10</span>
+            <small>Carreira &amp; Vagas Afirmativas</small>
+          </div>
+        </div>
       </header>
 
       <main>
