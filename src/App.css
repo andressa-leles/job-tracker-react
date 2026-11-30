@@ -448,3 +448,61 @@ footer {
     border-radius: 12px;
     margin: 6px 0;
 }
+
+/* DASHBOARD DE MÉTRICAS (4 CARTÕES) */
+.resumo-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.card-metrica {
+    background-color: var(--background-light);
+    border-radius: 8px;
+    padding: 18px 14px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    border-top: 4px solid var(--primary-blue);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: transform 0.2s;
+}
+
+.card-metrica:hover {
+    transform: translateY(-2px);
+}
+
+.metrica-numero {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    line-height: 1.2;
+}
+
+.metrica-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+/* Destaque colorido no topo de cada cartão */
+.card-metrica.metrica-entrevista {
+    border-top-color: var(--status-entrevista);
+}
+
+.card-metrica.metrica-afirmativa {
+    border-top-color: var(--status-aplicada);
+}
+
+.card-metrica.metrica-contratado {
+    border-top-color: var(--status-contratado);
+}
+
+/* Responsivo para telas menores (2x2 no celular) */
+@media (max-width: 700px) {
+    .resumo-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

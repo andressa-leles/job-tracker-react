@@ -158,6 +158,22 @@ function App() {
     return vaga.statusCandidatura?.toLowerCase() === filtroStatus.toLowerCase();
   });
 
+  //Cálculos automáticos para 4 cards de resumo
+
+  const totalVagas = candidaturas.length;
+
+  const totalEntrevistas = candidaturas.filter(
+    (vaga) => vaga.statusCandidatura?.toLowerCase() === 'entrevista'
+  ).length
+
+  const totalAfirmativas = candidaturas.filter(
+    (vaga) => vaga.empresa?.vagasAfirmativas === true
+  ).length
+
+  const totalContratado = candidaturas.filter(
+    (vaga) => vaga.statusCandidatura?.toLowerCase() === 'contratado'
+  ).length
+
   return (
     <>
       <div id="alertas-container">
@@ -198,6 +214,28 @@ function App() {
       </header>
 
       <main>
+      <section className="resumo-cards">
+          <div className="card-metrica metrica-total">
+            <span className="metrica-numero">{totalVagas}</span>
+            <span className="metrica-label">Total de Vagas</span>
+          </div>
+
+          <div className="card-metrica metrica-entrevista">
+            <span className="metrica-numero">{totalEntrevistas}</span>
+            <span className="metrica-label">Em Entrevista</span>
+          </div>
+
+          <div className="card-metrica metrica-afirmativa">
+            <span className="metrica-numero">{totalAfirmativas}</span>
+            <span className="metrica-label">Vagas Afirmativas</span>
+          </div>
+
+          <div className="card-metrica metrica-contratado">
+            <span className="metrica-numero">{totalContratado}</span>
+            <span className="metrica-label">Contratado</span>
+          </div>
+        </section>
+
         <section className="nova-vaga">
           <h2>{editandoVaga ? 'Editar Vaga' : 'Adicionar Nova Vaga'}</h2>
           <form id="form-vaga" onSubmit={handleSalvarVaga}>
